@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#db2777" />
+  <meta name="description" content="Calendario privado para registrar y comprender el ciclo menstrual." />
+  <title>Lunaria — Tu calendario menstrual</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">🌙</span>
+        <div>
+          <h1>Lunaria</h1>
+          <p class="tagline">Conoce y cuida tu ciclo</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Tarjeta principal: estado del ciclo -->
+    <section class="hero">
+      <div class="ring">
+        <span class="ring-day" id="ring-day">—</span>
+        <span class="ring-label">día del ciclo</span>
+      </div>
+      <div class="hero-info">
+        <span class="phase-badge" id="phase-badge">Registra tu periodo</span>
+        <p class="hero-next" id="hero-next">Marca la fecha en que inició tu último periodo para calcular tus predicciones.</p>
+      </div>
+    </section>
+
+    <!-- Resumen rápido -->
+    <section class="stats" id="stats">
+      <div class="stat">
+        <span class="stat-num" id="stat-next">—</span>
+        <span class="stat-label">días para tu periodo</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="stat-cycle">—</span>
+        <span class="stat-label">ciclo promedio</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="stat-dur">—</span>
+        <span class="stat-label">duración promedio</span>
+      </div>
+    </section>
+
+    <!-- Registrar periodo -->
+    <section class="card">
+      <h2>Marcar inicio de mi periodo</h2>
+      <form id="form-periodo">
+        <label>¿Qué día empezó?</label>
+        <input type="date" id="fecha_inicio" required />
+        <div class="row">
+          <div>
+            <label>Duración (días)</label>
+            <input type="number" id="duracion" value="5" min="1" max="15" />
+          </div>
+          <button type="submit">Guardar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Calendario -->
+    <section class="card">
+      <div class="cal-head">
+        <button class="cal-nav" id="prev-mes" aria-label="Mes anterior">‹</button>
+        <h2 id="cal-titulo">—</h2>
+        <button class="cal-nav" id="next-mes" aria-label="Mes siguiente">›</button>
+      </div>
+      <div class="cal-dias-semana">
+        <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+      <div class="leyenda">
+        <span><i class="dot periodo"></i> Periodo</span>
+        <span><i class="dot pred"></i> Próximo (estimado)</span>
+        <span><i class="dot fertil"></i> Días fértiles</span>
+        <span><i class="dot ovul"></i> Ovulación</span>
+      </div>
+    </section>
+
+    <!-- Historial -->
+    <section class="card">
+      <h2>Mis registros</h2>
+      <div id="historial" class="historial"></div>
+      <p id="vacio" class="vacio" hidden>Aún no has registrado ningún periodo. 🌸</p>
+    </section>
+
+    <p class="privacidad">🔒 Tus datos son privados. Las predicciones son orientativas y no sustituyen consejo médico ni un método anticonceptivo.</p>
+
+    <footer class="pie">
+      <p>Lunaria · Proyecto de Georgina Elena · 22-MISN-2-019</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
